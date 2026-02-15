@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>放送曲管理システム</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="放送管理">
+</head>
+
+<body>
+
+<!-- ===== ログイン画面 ===== -->
+<div id="loginArea">
+  <h2>パスワードを入力してください</h2>
+<input type="password" id="password" placeholder="パスワード" onkeydown="handleLoginKey(event)">
+  <button onclick="login()">ログイン</button>
+  <p id="loginMsg"></p>
+</div>
+
+<!-- ===== メイン画面 ===== -->
+<div id="mainArea" style="display:none;">
+
+<h1>放送曲管理システム</h1>
+
+<h3 id="datetime"></h3>
+
+<div id="todayBox">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2>📻 今日の放送</h2>
+    <button onclick="editToday()">今日の放送を編集する</button>
+<button onclick="newEntry()">新規登録</button>
+
+  </div>
+  <div id="todaySongs"></div>
+</div>
+
+<hr>
+
+<h2>放送履歴</h2>
+
+<input type="text" id="search" placeholder="曲名検索" oninput="showHistory()">
+
+<table border="1">
+<thead>
+<tr>
+<th>日付</th>
+<th>曲1</th>
+<th>曲2</th>
+<th>曲3</th>
+<th>曲4</th>
+<th>曲5</th>
+<th class="action-col">操作</th>
+</tr>
+</thead>
+
+<tbody id="historyTable"></tbody>
+
+</table>
+
+</div>
+
+<datalist id="artistList"></datalist>
+
+<script src="script.js"></script>
+
+<div id="toast">✔ 保存しました</div>
+
+<div id="editorModal" class="modal">
+  <div class="modal-content">
+
+    <h2 id="modalTitle">曲を入力</h2>
+
+    <h3 id="editingDate" style="color:#1565c0;"></h3>
+
+    <div id="inputArea">
+
+<h3>曲入力</h3>
+
+<p>1曲目</p>
+<input id="title1" placeholder="曲名">
+<input id="artist1" placeholder="アーティスト">
+<label>
+  <input type="checkbox" id="request1"> リクエスト
+</label>
+
+<p>2曲目</p>
+<input id="title2" placeholder="曲名">
+<input id="artist2" placeholder="アーティスト">
+<label>
+  <input type="checkbox" id="request2"> リクエスト
+</label>
+
+<p>3曲目</p>
+<input id="title3" placeholder="曲名">
+<input id="artist3" placeholder="アーティスト">
+<label>
+  <input type="checkbox" id="request3"> リクエスト
+</label>
+
+<p>4曲目</p>
+<input id="title4" placeholder="曲名">
+<input id="artist4" placeholder="アーティスト">
+<label>
+  <input type="checkbox" id="request4"> リクエスト
+</label>
+
+<p>5曲目</p>
+<input id="title5" placeholder="曲名">
+<input id="artist5" placeholder="アーティスト">
+<label>
+  <input type="checkbox" id="request5"> リクエスト
+</label>
+<br>
+
+<button id="saveBtn" onclick="saveSongs()">保存</button>
+<button onclick="confirmClear()">クリア</button>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+
